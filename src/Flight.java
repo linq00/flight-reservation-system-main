@@ -1,6 +1,7 @@
+//flight
 import java.util.Scanner;
 
-//nie umiem tego wrzucic na github
+
 public class Flight {
     protected String number;
     protected String destination;
@@ -16,28 +17,24 @@ public class Flight {
         this.totalSeats = totalSeats;
         this.availableSeats = totalSeats; // na poczatku wolne miejsca
     }
-
-    // enkapsulacja - prywatne pole/gettery/settery, nie mozna nadpisac obiektu
-    // Getter (metoda pobierająca) zwraca wartość pola,
-    //setter (metoda ustawiająca) pozwala na jej zmianę
-
-
-
-
-
-
+    @Override
+    public String toString() {
+        return "flight{number='" + number + "', destination=" + destination + ", date=" + date + "}";
+    }
+    //обработать
     //  zmienia liczbę dostępnych miejsc
     public void updateSeats(int change) {
         this.availableSeats += change;
     }
 
-    public void IsFlightExsist(Flight flight){
-        if(flight == null){
-            System.out.println("Flight is null");
-        }else{
-            getFlightNumber();
-        }
-    }
+    //хз че с этим надо подумать
+//    public void IsFlightExsist(Flight flight){
+//        if(flight == null){
+//            System.out.println("Flight is null");
+//        }else{
+//            getFlightNumber();
+//        }
+//    }
 
 
     public static void ChooseKindOfFlight(){
@@ -50,7 +47,37 @@ public class Flight {
 
     }
 
-    public void ShowFlight(){}
+    public static void ChooseOptionOfFlight(){
+        System.out.println("**\n");
+        System.out.println("Wybierz pasujący lot(1 2 3): ");
+        Scanner scanner = new Scanner(System.in);
+        String choice = scanner.nextLine();
+        //потом
+// if(!choice.equals(null)){
+//     Flight.
+//
+// }
+        System.out.println("**\n");
+    }
+
+    public static void CheckDocs(){
+        boolean haveDocument;
+        System.out.println("Czy posiadasz dokument: tak  nie");
+        Scanner scanner = new Scanner(System.in);
+        String response = scanner.nextLine();
+                if(response.equals("tak")){
+                    System.out.println("lataj");
+            haveDocument = true;
+        }else{
+                    System.out.println("nieatety nie możesz lecieć");
+            haveDocument = false;
+        }
+    }
+
+
+
+
+//    public void ShowFlight(){}
 
     public String getBasicInfo() {
         return "Lot " + number + " do " + destination + ", wolne: " + availableSeats;
@@ -89,3 +116,10 @@ public class Flight {
     }
 
 }
+
+
+
+
+// enkapsulacja - prywatne pole/gettery/settery, nie mozna nadpisac obiektu
+// Getter (metoda pobierająca) zwraca wartość pola,
+//setter (metoda ustawiająca) pozwala na jej zmianę
